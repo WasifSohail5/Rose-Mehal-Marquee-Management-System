@@ -8,6 +8,7 @@ import { btnRed } from '@/lib/styles'
 import { cn } from '@/lib/utils'
 import { authClient } from '@/lib/auth-client'
 import { BrandWordmark } from '@/components/ornaments'
+import { NotificationBell } from '@/components/account/notification-bell'
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false)
@@ -55,6 +56,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-5 lg:flex">
+          {session?.user && <NotificationBell />}
           <Link
             href={session?.user ? '/account' : '/sign-in'}
             className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-ink underline-offset-4 transition-colors hover:text-red-deep hover:underline"
@@ -96,6 +98,11 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="mt-6 flex flex-col gap-3">
+          {session?.user && (
+            <div className="flex justify-end">
+              <NotificationBell />
+            </div>
+          )}
           <Link
             href={session?.user ? '/account' : '/sign-in'}
             onClick={() => setOpen(false)}

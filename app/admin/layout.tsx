@@ -13,6 +13,8 @@ const adminNav = [
   { label: 'Bookings', href: '/admin/bookings' },
   { label: 'Food Menu', href: '/admin/food' },
   { label: 'Decoration Themes', href: '/admin/decorations' },
+  { label: 'Users', href: '/admin/users' },
+  { label: 'Reports', href: '/admin/reports' },
 ]
 
 export default async function AdminLayout({ children }: { children: ReactNode }) {

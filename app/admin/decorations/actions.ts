@@ -11,6 +11,7 @@ export async function createDecorationTheme(formData: FormData) {
 
   const name = String(formData.get('name') ?? '').trim()
   const description = String(formData.get('description') ?? '').trim()
+  const imageUrl = String(formData.get('imageUrl') ?? '').trim()
   const priceRaw = String(formData.get('price') ?? '').trim()
   if (!name) return
 
@@ -18,6 +19,7 @@ export async function createDecorationTheme(formData: FormData) {
     name,
     description: description || null,
     price: priceRaw || null,
+    imageUrl: imageUrl || null,
   })
 
   revalidatePath('/admin/decorations')
@@ -33,10 +35,11 @@ export async function updateDecorationTheme(formData: FormData) {
 
   const priceRaw = String(formData.get('price') ?? '').trim()
   const isAvailable = formData.get('isAvailable') === 'on'
+  const imageUrl = String(formData.get('imageUrl') ?? '').trim()
 
   await db
     .update(decorationThemes)
-    .set({ price: priceRaw || null, isAvailable, updatedAt: new Date() })
+    .set({ price: priceRaw || null, imageUrl: imageUrl || null, isAvailable, updatedAt: new Date() })
     .where(eq(decorationThemes.id, id))
 
   revalidatePath('/admin/decorations')

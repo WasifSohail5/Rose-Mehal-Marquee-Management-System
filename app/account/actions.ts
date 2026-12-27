@@ -9,6 +9,7 @@ import {
   bookingRequests,
   decorationThemes,
   foodItems,
+  notifications,
 } from '@/lib/db/schema'
 import {
   type BookingField,
@@ -230,4 +231,46 @@ export async function createBookingRequest(
     values: emptyBookingValues,
     submittedAt: Date.now(),
   }
+}
+
+export async function cancelBookingRequest(formData: FormData): Promise<void> {
+  let userId: string | null = null
+  try {
+    const { auth } = await import('@/lib/auth')
+    const session = await auth.api.getSession({ headers: await headers() })
+    userId = session?.user.id ?? null
+  } catch (error) {
+    console.error('[booking] Unable to verify session', error)
+  }
+
+  if (!userId) return
+
+  const id = Number(formData.get('id'))
+  if (!Number.isInteger(id) || id <= 0) return
+
+  const [booking] = await db
+    .select()
+    .from(bookingRequests)
+    .where(and(eq(bookingRequests.id, id), eq(bookingRequests.userId, userId)))
+    .limit(1)
+
+  if (!booking || !['pending', 'confirmed'].includes(booking.status)) return
+
+  await db.transaction(async (tx) => {
+    await tx
+      .update(bookingRequests)
+      .set({ status: 'cancelled', updatedAt: new Date() })
+      .where(and(eq(bookingRequests.id, id), eq(bookingRequests.userId, userId)))
+
+    await tx.insert(notifications).values({
+      userId,
+      bookingId: id,
+      title: 'Booking cancelled',
+      body: `Your booking for ${booking.eventType} on ${booking.eventDate} was cancelled.`,
+    })
+  })
+
+  revalidatePath('/account')
+  revalidatePath('/admin/bookings')
+  revalidatePath('/admin')
 }

@@ -13,6 +13,8 @@ import { getServerSession } from '@/lib/session'
 import { BrandWordmark } from '@/components/ornaments'
 import { BookingForm } from '@/components/account/booking-form'
 import { SignOutButton } from '@/components/account/sign-out-button'
+import { CancelBookingButton } from '@/components/account/cancel-booking-button'
+import { ChangePasswordForm } from '@/components/account/change-password-form'
 
 export const metadata: Metadata = {
   title: 'My Account',
@@ -144,6 +146,11 @@ export default async function AccountPage() {
                 </p>
                 <BookingForm foodItems={availableFood} decorationThemes={availableThemes} />
               </div>
+              <div className="mt-8 border border-border bg-card p-6 shadow-sm sm:p-8">
+                <p className="eyebrow text-gold-dark">Account security</p>
+                <h2 className="mt-3 font-serif text-3xl font-light text-ink">Change password</h2>
+                <ChangePasswordForm />
+              </div>
             </section>
 
             <section aria-labelledby="requests-title" className="lg:col-span-5">
@@ -215,6 +222,9 @@ export default async function AccountPage() {
                           <p className="mt-3 border-l border-gold/50 pl-3 text-sm leading-relaxed text-muted-foreground">
                             {request.notes}
                           </p>
+                        )}
+                        {['pending', 'confirmed'].includes(request.status) && (
+                          <CancelBookingButton bookingId={request.id} />
                         )}
                       </li>
                     )

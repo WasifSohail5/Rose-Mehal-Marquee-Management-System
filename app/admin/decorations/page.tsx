@@ -52,6 +52,15 @@ export default async function AdminDecorationsPage() {
             className="h-10 border border-border bg-background px-3 text-sm"
           />
         </label>
+        <label className="flex flex-col gap-1 text-xs text-muted-foreground">
+          Image URL (optional)
+          <input
+            name="imageUrl"
+            type="url"
+            placeholder="/media/images/stage-rose.jpg"
+            className="h-10 border border-border bg-background px-3 text-sm"
+          />
+        </label>
         <button
           type="submit"
           className="h-10 self-end border border-gold/60 bg-gold-wash px-4 text-xs font-semibold uppercase tracking-[0.16em] text-gold-dark hover:bg-gold/25 sm:col-span-3 sm:w-fit"
@@ -74,6 +83,16 @@ export default async function AdminDecorationsPage() {
               )}
               <form action={updateDecorationTheme} className="mt-4 flex flex-col gap-2">
                 <input type="hidden" name="id" value={theme.id} />
+                <label className="flex flex-col gap-1 text-xs text-muted-foreground">
+                  Image URL
+                  <input
+                    type="text"
+                    name="imageUrl"
+                    defaultValue={theme.imageUrl ?? ''}
+                    placeholder="/media/images/stage-rose.jpg"
+                    className="h-9 border border-border bg-background px-3 text-sm"
+                  />
+                </label>
                 <label className="flex flex-col gap-1 text-xs text-muted-foreground">
                   Price (PKR)
                   <input

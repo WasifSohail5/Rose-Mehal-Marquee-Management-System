@@ -23,6 +23,7 @@ export const user = pgTable('user', {
   // 'customer' (default) or 'admin' — gates /admin. Set directly in the DB
   // for the first admin account; see README for the one-line SQL command.
   role: text('role').notNull().default('customer'),
+  blocked: boolean('blocked').notNull().default(false),
   createdAt: timestamp('createdAt', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updatedAt', { withTimezone: true }).notNull().defaultNow(),
 })

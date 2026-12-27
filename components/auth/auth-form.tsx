@@ -53,10 +53,16 @@ export function AuthForm({ mode, next = '/account' }: AuthFormProps) {
         : await authClient.signIn.email({ email, password })
 
       if (result.error) {
+        const message =
+          'message' in result.error && typeof result.error.message === 'string'
+            ? result.error.message
+            : ''
         setError(
           isSignUp
             ? 'We couldn’t create that account. Check your details, or sign in if you already have one.'
-            : 'That email and password combination didn’t work. Please try again.',
+            : message.toLowerCase().includes('blocked')
+              ? 'This account has been blocked. Please contact Rose Mehal Marquee.'
+              : 'That email and password combination didn’t work. Please try again.',
         )
         setSubmitting(false)
         return
@@ -214,6 +220,17 @@ export function AuthForm({ mode, next = '/account' }: AuthFormProps) {
           )}
         </button>
       </form>
+
+      {!isSignUp && (
+        <p className="mt-4 text-right text-sm">
+          <Link
+            href="/forgot-password"
+            className="font-semibold text-red-deep underline-offset-4 hover:underline"
+          >
+            Forgot password?
+          </Link>
+        </p>
+      )}
 
       <p className="mt-6 text-sm text-muted-foreground">
         {isSignUp ? 'Already have an account? ' : 'New to Rose Mehal? '}
