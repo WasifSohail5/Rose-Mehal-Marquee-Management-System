@@ -59,27 +59,24 @@ export const auth = betterAuth({
     },
   },
   hooks: {
-    before: [
-      {
-        matcher: (ctx) => ctx.path === '/sign-in/email',
-        handler: createAuthMiddleware(async (ctx) => {
-          const email =
-            typeof ctx.body?.email === 'string' ? ctx.body.email.trim().toLowerCase() : ''
-          if (!email) return
+    before: createAuthMiddleware(async (ctx) => {
+      if (ctx.path !== '/sign-in/email') return
 
-          const result = await pool.query(
-            'select "blocked" from "user" where lower(email) = $1 limit 1',
-            [email],
-          )
-          if (result.rows[0]?.blocked) {
-            throw new APIError('FORBIDDEN', {
-              message: 'This account has been blocked. Please contact Rose Mehal Marquee.',
-              code: 'ACCOUNT_BLOCKED',
-            })
-          }
-        }),
-      },
-    ],
+      const email =
+        typeof ctx.body?.email === 'string' ? ctx.body.email.trim().toLowerCase() : ''
+      if (!email) return
+
+      const result = await pool.query(
+        'select "blocked" from "user" where lower(email) = $1 limit 1',
+        [email],
+      )
+      if (result.rows[0]?.blocked) {
+        throw new APIError('FORBIDDEN', {
+          message: 'This account has been blocked. Please contact Rose Mehal Marquee.',
+          code: 'ACCOUNT_BLOCKED',
+        })
+      }
+    }),
   },
   trustedOrigins: [
     ...(process.env.NODE_ENV === 'development'

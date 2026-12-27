@@ -78,7 +78,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${manrope.variable} bg-background`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${cormorant.variable} ${manrope.variable} bg-background`}
+    >
       <body className="min-h-svh">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
