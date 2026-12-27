@@ -1,9 +1,14 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
-import { desc, eq } from 'drizzle-orm'
+import { asc, desc, eq, inArray } from 'drizzle-orm'
 import { db } from '@/lib/db'
-import { bookingRequests } from '@/lib/db/schema'
+import {
+  bookingFoodSelections,
+  bookingRequests,
+  decorationThemes,
+  foodItems,
+} from '@/lib/db/schema'
 import { getServerSession } from '@/lib/session'
 import { BrandWordmark } from '@/components/ornaments'
 import { BookingForm } from '@/components/account/booking-form'
@@ -32,11 +37,65 @@ export default async function AccountPage() {
   const session = await getServerSession()
   if (!session?.user) redirect('/sign-in?next=/account')
 
-  const requests = await db
-    .select()
-    .from(bookingRequests)
-    .where(eq(bookingRequests.userId, session.user.id))
-    .orderBy(desc(bookingRequests.createdAt))
+  const [requests, availableFood, availableThemes] = await Promise.all([
+    db
+      .select()
+      .from(bookingRequests)
+      .where(eq(bookingRequests.userId, session.user.id))
+      .orderBy(desc(bookingRequests.createdAt)),
+    db
+      .select({
+        id: foodItems.id,
+        category: foodItems.category,
+        name: foodItems.name,
+        description: foodItems.description,
+        pricePerHead: foodItems.pricePerHead,
+      })
+      .from(foodItems)
+      .where(eq(foodItems.isAvailable, true))
+      .orderBy(asc(foodItems.category), asc(foodItems.name)),
+    db
+      .select({
+        id: decorationThemes.id,
+        name: decorationThemes.name,
+        description: decorationThemes.description,
+        price: decorationThemes.price,
+        imageUrl: decorationThemes.imageUrl,
+      })
+      .from(decorationThemes)
+      .where(eq(decorationThemes.isAvailable, true))
+      .orderBy(asc(decorationThemes.name)),
+  ])
+
+  const bookingIds = requests.map((r) => r.id)
+  const themeIds = [...new Set(requests.map((r) => r.decorationThemeId).filter((id): id is number => id !== null))]
+
+  const [selectionRows, themeRows] = await Promise.all([
+    bookingIds.length > 0
+      ? db
+          .select({
+            bookingId: bookingFoodSelections.bookingId,
+            foodName: foodItems.name,
+          })
+          .from(bookingFoodSelections)
+          .innerJoin(foodItems, eq(bookingFoodSelections.foodItemId, foodItems.id))
+          .where(inArray(bookingFoodSelections.bookingId, bookingIds))
+      : Promise.resolve([]),
+    themeIds.length > 0
+      ? db
+          .select({ id: decorationThemes.id, name: decorationThemes.name })
+          .from(decorationThemes)
+          .where(inArray(decorationThemes.id, themeIds))
+      : Promise.resolve([]),
+  ])
+
+  const foodByBooking = new Map<number, string[]>()
+  for (const row of selectionRows) {
+    const list = foodByBooking.get(row.bookingId) ?? []
+    list.push(row.foodName)
+    foodByBooking.set(row.bookingId, list)
+  }
+  const themeNameById = new Map(themeRows.map((t) => [t.id, t.name]))
 
   const firstName = session.user.name?.trim().split(/\s+/)[0] || 'Guest'
 
@@ -80,10 +139,10 @@ export default async function AccountPage() {
                   Reserve your date
                 </h2>
                 <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">
-                  Share a few details and our team will get back to you to confirm the hall, the
-                  menu and the stage.
+                  Share a few details, choose your decoration theme and dawat dishes, and our team
+                  will get back to you to confirm.
                 </p>
-                <BookingForm />
+                <BookingForm foodItems={availableFood} decorationThemes={availableThemes} />
               </div>
             </section>
 
@@ -102,29 +161,64 @@ export default async function AccountPage() {
                 </div>
               ) : (
                 <ul className="mt-6 flex flex-col gap-4">
-                  {requests.map((request) => (
-                    <li key={request.id} className="border border-border bg-card p-5">
-                      <div className="flex items-start justify-between gap-4">
-                        <div>
-                          <p className="font-serif text-2xl leading-tight text-ink">
-                            {request.eventType}
-                          </p>
-                          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                            {formatEventDate(request.eventDate)} ·{' '}
-                            {request.guests.toLocaleString('en-GB')} guests
-                          </p>
+                  {requests.map((request) => {
+                    const foods = foodByBooking.get(request.id) ?? []
+                    const themeName =
+                      request.decorationThemeId !== null
+                        ? themeNameById.get(request.decorationThemeId)
+                        : null
+                    return (
+                      <li key={request.id} className="border border-border bg-card p-5">
+                        <div className="flex items-start justify-between gap-4">
+                          <div>
+                            <p className="font-serif text-2xl leading-tight text-ink">
+                              {request.eventType}
+                            </p>
+                            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                              {formatEventDate(request.eventDate)} ·{' '}
+                              {request.guests.toLocaleString('en-GB')} guests
+                            </p>
+                          </div>
+                          <span className="shrink-0 border border-red-deep/35 bg-red-deep/5 px-2.5 py-1 text-[0.58rem] font-semibold uppercase tracking-[0.18em] text-red-deep">
+                            {request.status}
+                          </span>
                         </div>
-                        <span className="shrink-0 border border-red-deep/35 bg-red-deep/5 px-2.5 py-1 text-[0.58rem] font-semibold uppercase tracking-[0.18em] text-red-deep">
-                          Request received
-                        </span>
-                      </div>
-                      {request.notes && (
-                        <p className="mt-3 border-l border-gold/50 pl-3 text-sm leading-relaxed text-muted-foreground">
-                          {request.notes}
-                        </p>
-                      )}
-                    </li>
-                  ))}
+
+                        {(themeName || foods.length > 0 || request.estimatedTotal) && (
+                          <dl className="mt-3 flex flex-col gap-1 border-t border-border/70 pt-3 text-xs">
+                            {themeName && (
+                              <div className="flex justify-between gap-2">
+                                <dt className="text-muted-foreground">Décor</dt>
+                                <dd className="font-medium text-ink">{themeName}</dd>
+                              </div>
+                            )}
+                            {foods.length > 0 && (
+                              <div className="flex justify-between gap-2">
+                                <dt className="shrink-0 text-muted-foreground">Menu</dt>
+                                <dd className="text-right font-medium text-ink">
+                                  {foods.join(', ')}
+                                </dd>
+                              </div>
+                            )}
+                            {request.estimatedTotal && (
+                              <div className="flex justify-between gap-2">
+                                <dt className="text-muted-foreground">Estimated total</dt>
+                                <dd className="font-semibold text-red-deep">
+                                  Rs. {Number(request.estimatedTotal).toLocaleString('en-PK')}
+                                </dd>
+                              </div>
+                            )}
+                          </dl>
+                        )}
+
+                        {request.notes && (
+                          <p className="mt-3 border-l border-gold/50 pl-3 text-sm leading-relaxed text-muted-foreground">
+                            {request.notes}
+                          </p>
+                        )}
+                      </li>
+                    )
+                  })}
                 </ul>
               )}
 

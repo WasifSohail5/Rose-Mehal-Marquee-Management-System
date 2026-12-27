@@ -21,6 +21,8 @@ export async function createDecorationTheme(formData: FormData) {
   })
 
   revalidatePath('/admin/decorations')
+  revalidatePath('/account')
+  revalidatePath('/')
 }
 
 export async function updateDecorationTheme(formData: FormData) {
@@ -38,6 +40,8 @@ export async function updateDecorationTheme(formData: FormData) {
     .where(eq(decorationThemes.id, id))
 
   revalidatePath('/admin/decorations')
+  revalidatePath('/account')
+  revalidatePath('/')
 }
 
 export async function deleteDecorationTheme(formData: FormData) {
@@ -46,4 +50,6 @@ export async function deleteDecorationTheme(formData: FormData) {
   if (!id) return
   await db.delete(decorationThemes).where(eq(decorationThemes.id, id))
   revalidatePath('/admin/decorations')
+  revalidatePath('/account')
+  revalidatePath('/')
 }

@@ -24,6 +24,8 @@ export async function createFoodItem(formData: FormData) {
   })
 
   revalidatePath('/admin/food')
+  revalidatePath('/account')
+  revalidatePath('/')
 }
 
 export async function updateFoodItem(formData: FormData) {
@@ -45,6 +47,8 @@ export async function updateFoodItem(formData: FormData) {
     .where(eq(foodItems.id, id))
 
   revalidatePath('/admin/food')
+  revalidatePath('/account')
+  revalidatePath('/')
 }
 
 export async function deleteFoodItem(formData: FormData) {
@@ -53,4 +57,6 @@ export async function deleteFoodItem(formData: FormData) {
   if (!id) return
   await db.delete(foodItems).where(eq(foodItems.id, id))
   revalidatePath('/admin/food')
+  revalidatePath('/account')
+  revalidatePath('/')
 }
