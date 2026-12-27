@@ -45,7 +45,7 @@ export default async function AdminDashboardPage() {
       value: foodCount,
       href: '/admin/food',
       icon: ChefHat,
-      tone: 'bg-gold text-ink',
+      tone: 'gold-metallic-header gold-shimmer text-ink',
     },
     {
       label: 'Decoration themes',

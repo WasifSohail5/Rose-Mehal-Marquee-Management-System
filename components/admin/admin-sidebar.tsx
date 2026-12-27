@@ -77,7 +77,7 @@ export function AdminSidebar({
     <>
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-40 hidden flex-col border-r-2 border-gold-dark/50 bg-gold py-5 transition-[width,padding] duration-300 lg:flex',
+          'gold-metallic-header gold-shimmer fixed inset-y-0 left-0 z-40 hidden flex-col border-r-2 border-gold-dark/50 py-5 transition-[width,padding] duration-300 lg:flex',
           collapsed ? 'w-20 px-3' : 'w-64 px-4',
         )}
       >
@@ -128,7 +128,7 @@ export function AdminSidebar({
         </div>
       </aside>
 
-      <div className="sticky top-0 z-50 flex h-16 items-center justify-between border-b border-gold-dark/25 bg-gold px-5 lg:hidden">
+      <div className="gold-metallic-header gold-shimmer sticky top-0 z-50 flex h-16 items-center justify-between border-b border-gold-dark/25 px-5 lg:hidden">
         <BrandWordmark tone="gold" />
         <button
           type="button"
@@ -148,7 +148,7 @@ export function AdminSidebar({
             onClick={() => setOpen(false)}
             className="absolute inset-0 bg-ink/45"
           />
-          <aside className="absolute inset-y-0 left-0 flex w-[18.5rem] flex-col border-r-2 border-gold-dark/50 bg-gold px-5 py-5">
+          <aside className="gold-metallic-header gold-shimmer absolute inset-y-0 left-0 flex w-[18.5rem] flex-col border-r-2 border-gold-dark/50 px-5 py-5">
             <div className="flex items-start justify-between">
               <BrandWordmark tone="gold" />
               <button

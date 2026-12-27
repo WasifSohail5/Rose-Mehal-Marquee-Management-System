@@ -15,6 +15,8 @@ import { BookingForm } from '@/components/account/booking-form'
 import { SignOutButton } from '@/components/account/sign-out-button'
 import { CancelBookingButton } from '@/components/account/cancel-booking-button'
 import { ChangePasswordForm } from '@/components/account/change-password-form'
+import { NotificationBell } from '@/components/account/notification-bell'
+import { CalendarDays, CheckCircle2, Clock3 } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'My Account',
@@ -100,6 +102,10 @@ export default async function AccountPage() {
   const themeNameById = new Map(themeRows.map((t) => [t.id, t.name]))
 
   const firstName = session.user.name?.trim().split(/\s+/)[0] || 'Guest'
+  const confirmedCount = requests.filter((request) =>
+    ['confirmed', 'completed'].includes(request.status),
+  ).length
+  const pendingCount = requests.filter((request) => request.status === 'pending').length
 
   return (
     <div className="min-h-svh bg-background">
@@ -113,26 +119,69 @@ export default async function AccountPage() {
             >
               Back to the Mehal
             </Link>
+            <NotificationBell />
             <SignOutButton />
           </div>
         </div>
       </header>
 
-      <main className="pb-24 pt-12 sm:pt-16">
+      <main className="bg-[#f7f3ea] pb-24 pt-10 sm:pt-12">
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
-          <p className="eyebrow text-gold-dark">Member Lounge</p>
-          <h1 className="mt-3 text-balance font-serif text-4xl font-light leading-[1.05] text-ink sm:text-5xl">
-            Assalam-o-Alaikum, <span className="gold-foil-deep italic">{firstName}</span>.
-          </h1>
-          <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground">
-            Send us a date request for your celebration — we will confirm availability, share the
-            exact venue pin and plan the menu with you. Signed in as{' '}
-            <span className="text-ink">{session.user.email}</span>.
-          </p>
+          <div className="flex flex-wrap items-end justify-between gap-5 border-b border-gold/30 pb-7">
+            <div>
+              <p className="eyebrow text-gold-dark">Member Lounge</p>
+              <h1 className="mt-2 text-balance font-serif text-4xl font-light leading-[1.05] text-ink sm:text-5xl">
+                Assalam-o-Alaikum, <span className="gold-foil-deep italic">{firstName}</span>.
+              </h1>
+              <p className="mt-3 text-sm text-muted-foreground">{session.user.email}</p>
+            </div>
+            <Link
+              href="/"
+              className="inline-flex h-10 items-center border border-red-deep/40 px-4 text-[0.62rem] font-bold uppercase tracking-[0.16em] text-red-deep transition-colors hover:bg-red-deep hover:text-white"
+            >
+              View website
+            </Link>
+          </div>
 
-          <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="mt-7 grid gap-3 sm:grid-cols-3">
+            <div className="border border-gold/30 bg-white p-4 shadow-sm">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="font-serif text-3xl text-ink">{requests.length}</p>
+                  <p className="mt-1 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                    Total requests
+                  </p>
+                </div>
+                <CalendarDays className="size-5 text-gold-dark" />
+              </div>
+            </div>
+            <div className="border border-gold/30 bg-white p-4 shadow-sm">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="font-serif text-3xl text-ink">{pendingCount}</p>
+                  <p className="mt-1 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                    Pending
+                  </p>
+                </div>
+                <Clock3 className="size-5 text-gold-dark" />
+              </div>
+            </div>
+            <div className="border border-gold/30 bg-white p-4 shadow-sm">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="font-serif text-3xl text-ink">{confirmedCount}</p>
+                  <p className="mt-1 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                    Confirmed
+                  </p>
+                </div>
+                <CheckCircle2 className="size-5 text-red-deep" />
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-8">
             <section aria-labelledby="request-title" className="lg:col-span-7">
-              <div className="border border-border bg-card p-6 shadow-sm sm:p-8">
+              <div className="border border-gold/30 bg-white p-6 shadow-[0_10px_30px_-20px_rgba(42,23,19,0.35)] sm:p-8">
                 <p className="eyebrow text-gold-dark">New request</p>
                 <h2
                   id="request-title"
@@ -146,7 +195,7 @@ export default async function AccountPage() {
                 </p>
                 <BookingForm foodItems={availableFood} decorationThemes={availableThemes} />
               </div>
-              <div className="mt-8 border border-border bg-card p-6 shadow-sm sm:p-8">
+              <div className="mt-8 border border-gold/30 bg-white p-6 shadow-[0_10px_30px_-20px_rgba(42,23,19,0.35)] sm:p-8">
                 <p className="eyebrow text-gold-dark">Account security</p>
                 <h2 className="mt-3 font-serif text-3xl font-light text-ink">Change password</h2>
                 <ChangePasswordForm />
@@ -163,7 +212,7 @@ export default async function AccountPage() {
               </h2>
 
               {requests.length === 0 ? (
-                <div className="mt-6 border border-dashed border-border bg-card/60 p-6 text-sm leading-relaxed text-muted-foreground">
+                <div className="mt-6 border border-dashed border-gold/40 bg-white p-6 text-sm leading-relaxed text-muted-foreground">
                   No requests yet. Your first celebration starts with the form beside you.
                 </div>
               ) : (
@@ -175,7 +224,7 @@ export default async function AccountPage() {
                         ? themeNameById.get(request.decorationThemeId)
                         : null
                     return (
-                      <li key={request.id} className="border border-border bg-card p-5">
+                      <li key={request.id} className="border border-gold/30 bg-white p-5 shadow-[0_8px_24px_-18px_rgba(42,23,19,0.4)]">
                         <div className="flex items-start justify-between gap-4">
                           <div>
                             <p className="font-serif text-2xl leading-tight text-ink">
