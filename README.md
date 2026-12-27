@@ -1,372 +1,348 @@
 <div align="center">
 
-<img src="./public/icon.svg" alt="Rose Mehal Marquee Emblem" width="84" height="84" />
+<img src="./public/icon.svg" alt="Rose Mehal Marquee emblem" width="84" height="84" />
 
-# Rose Mehal Marquee — Management System & Website
+# Rose Mehal Marquee Management System
 
-*Where every celebration is written in rose, gold and forever.*
+**Marriage banquet and event management website**
 
-**Gujar Khan · Punjab, Pakistan**
+Gujar Khan · Punjab, Pakistan
 
-[![Next.js](https://img.shields.io/badge/Next.js-16.4-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Drizzle ORM](https://img.shields.io/badge/Drizzle_ORM-0.45-C5F74F?style=for-the-badge&logo=drizzle&logoColor=000000)](https://orm.drizzle.team/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://neon.tech/)
-[![Better Auth](https://img.shields.io/badge/Auth-Better_Auth-9e0c16?style=for-the-badge)](https://www.better-auth.com/)
-
-<br />
-
-[Overview](#-overview) ·
-[Features](#-features) ·
-[Architecture](#-architecture) ·
-[Design System](#-design-system-gold--royal-red) ·
-[Quick Start](#-quick-start) ·
-[Database Schema](#-database-schema) ·
-[Routes](#-routes--access-control) ·
-[Folder Map](#-project-structure) ·
-[Troubleshooting](#-troubleshooting)
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=next.js)
+![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-4169E1?style=for-the-badge&logo=postgresql)
+![Drizzle](https://img.shields.io/badge/Drizzle-ORM-C5F74F?style=for-the-badge)
+![Better Auth](https://img.shields.io/badge/Better_Auth-1.7-9e0c16?style=for-the-badge)
 
 </div>
 
----
+## Overview
 
-## ✨ Overview
+Rose Mehal Marquee is a full-stack Next.js application for showcasing the marquee and managing customer booking requests.
 
-**Rose Mehal Marquee** is a full-stack marriage banquet and event management platform built for **Gujar Khan, Punjab**. It combines a cinematic, golden-primary showcase website with authenticated guest booking requests and a role-gated admin dashboard for managing reservations, live per-head dawat pricing, and decoration packages.
+The system includes:
 
-> **Important spelling note:** The venue name is spelled **"Mehal"** throughout the codebase, metadata, and UI (not "Mahal").
+- Public venue website
+- Better Auth email/password authentication
+- Customer booking requests
+- Admin-managed food menu and decoration themes
+- Server-calculated booking estimates
+- Customer cancellation and notifications
+- Role-based customer/admin redirects
+- Block/unblock user management
+- Password change and password reset
+- Admin reports
+- Collapsible gold/red/white admin sidebar
 
----
+> The venue name is consistently written as **Rose Mehal Marquee**.
 
-## 🎯 Features
+## Technology Stack
 
-| Area | Capabilities |
-| :--- | :--- |
-| **🎬 Hero & Showcase** | Full-bleed exterior facade background video (`rose-mehal-hero-new.mp4`) with a neutral `opacity-45` fade for crisp text legibility and zero color leakage, smooth scroll navigation, and Mughal-inspired arch framing. |
-| **🎪 Celebrations** | Dedicated showcase for **Walima & Reception**, **Baraat & Sehra Bandi**, **Mehndi Night**, **Nikah**, **Aqeeqa & Milad**, and **Birthdays & Family Dinners**. |
-| **🖼️ Gallery & Reels** | 3 looping motion-picture reels plus a filterable masonry photo gallery (`All`, `Stage & Décor`, `Bridal`, `Mehndi`, `Dining`, `Venue`) with keyboard-accessible lightbox navigation (`Esc`, `←`, `→`). |
-| **🍽️ Live Dawat Menu** | Accessible tabbed menu (`Qorma & Karahi`, `Biryani & Tandoor`, `Mithai & Desserts`, `Chai & Sides`) that pulls **real per-head prices** directly from PostgreSQL — prices stay hidden until set by an admin. |
-| **📖 Guest Book** | Interactive testimonial viewer (currently empty until real guest reviews are added) with a direct WhatsApp review invite. |
-| **📍 Visit & Contact** | Embedded Google Map for Gujar Khan, direct call (`+92 331 5926965`), email (`rosemehalmarquee@gmail.com`), and click-to-chat WhatsApp integration. |
-| **🔐 Guest Accounts (`/account`)** | Email/password authentication via **Better Auth**. Signed-in guests submit date requests (50–1,500 guests, validated server-side) and track their request status. |
-| **🛡️ Double-Booking Guard** | Enforced at the **PostgreSQL level** with a partial unique index — two non-cancelled bookings can never share the same `eventDate`. |
-| **🧑‍💼 Admin Panel (`/admin`)** | Role-gated (`role = 'admin'`) dashboard with live stats, booking status workflow (`pending` → `confirmed` → `completed` / `cancelled`), estimated total & advance % tracking, food menu CRUD, and decoration theme CRUD. |
-| **🔒 Security Headers** | `X-Content-Type-Options`, `Referrer-Policy`, `Strict-Transport-Security`, `X-Frame-Options: SAMEORIGIN`, and `Permissions-Policy` configured in `next.config.mjs`. |
+| Area | Technology |
+| --- | --- |
+| Framework | Next.js 16 App Router |
+| UI | React 19, Tailwind CSS v4, shadcn/ui patterns |
+| Authentication | Better Auth 1.7 |
+| Database | PostgreSQL on Neon |
+| ORM | Drizzle ORM |
+| Icons | Lucide React |
+| Fonts | Cormorant Garamond and Manrope |
 
----
+## Core Features
 
-## 🏗️ Architecture
+### Public Website
 
-```mermaid
-flowchart LR
-    Guest["Guest / Visitor"]
-    Admin["Admin User"]
+- Cinematic venue hero
+- Celebration and gallery sections
+- Live food menu items and prices
+- Public decoration themes
+- Location and contact information
+- Responsive metallic gold/red/ivory design
 
-    subgraph Next["Next.js 16 App Router"]
-        Public["Public Showcase<br/>(/)"]
-        AuthPages["Auth Pages<br/>(/sign-in, /sign-up)"]
-        Account["Member Lounge<br/>(/account)"]
-        AdminUI["Admin Dashboard<br/>(/admin/*)"]
-        AuthAPI["Better Auth Handler<br/>(/api/auth/[...all])"]
-    end
+### Customer Account
 
-    subgraph Data["Data Layer"]
-        Drizzle["Drizzle ORM + pg Pool"]
-        PG[("PostgreSQL (Neon)<br/>sslmode=verify-full")]
-    end
+- View and submit booking requests
+- Select a live decoration theme
+- Multi-select live food menu items
+- Live client estimate preview
+- Server-side final estimate calculation
+- View estimated total and selected services
+- Cancel pending or confirmed bookings
+- Receive in-app notifications
+- Change password
+- Request password reset by email
 
-    Guest --> Public
-    Guest --> AuthPages --> AuthAPI
-    Guest --> Account
-    Admin --> AdminUI
+### Admin Dashboard
 
-    Public -- "Live food prices" --> Drizzle
-    Account -- "Booking requests" --> Drizzle
-    AdminUI -- "Role-gated CRUD" --> Drizzle
-    AuthAPI -- "Sessions & users" --> Drizzle
-    Drizzle --> PG
-```
+- Metallic gold collapsible sidebar
+- Mobile sidebar drawer
+- Booking status management
+- Decoration and food menu management
+- Customer user search
+- Block/unblock user accounts
+- Booking, revenue and service-usage reports
+- Live dashboard statistics
 
-<details>
-<summary><strong>🔁 Booking Lifecycle Flow (Click to expand)</strong></summary>
+### Authentication and Redirects
 
-```mermaid
-stateDiagram-v2
-    [*] --> pending: Guest submits request (/account)
-    pending --> confirmed: Admin confirms & sets estimate/advance
-    pending --> cancelled: Date released (re-bookable)
-    confirmed --> completed: Event hosted
-    confirmed --> cancelled: Date released (re-bookable)
-    completed --> [*]
-    cancelled --> [*]
-```
+New sign-ups receive the `customer` role.
 
-- While a booking's status is anything other than `cancelled`, the database's partial unique index (`booking_requests_event_date_active_idx`) locks that `eventDate` so no duplicate booking can be inserted.
+After sign-in:
 
-</details>
+- Explicit `?next=` URL is preserved for either role
+- Admin with no explicit target redirects to `/admin`
+- Customer with no explicit target redirects to `/account`
+- An authenticated customer/admin revisiting `/sign-in` is redirected by role
 
----
+## Routes
 
-## 🎨 Design System (Gold & Royal Red)
+| Route | Access | Purpose |
+| --- | --- | --- |
+| `/` | Public | Public venue website |
+| `/sign-in` | Public | Sign in |
+| `/sign-up` | Public | Create customer account |
+| `/forgot-password` | Public | Request reset link |
+| `/reset-password` | Public | Set a new password using reset token |
+| `/account` | Authenticated | Customer dashboard and bookings |
+| `/admin` | Admin | Dashboard overview |
+| `/admin/bookings` | Admin | Manage booking requests |
+| `/admin/food` | Admin | Manage food items and prices |
+| `/admin/decorations` | Admin | Manage decoration themes |
+| `/admin/users` | Admin | Search and block/unblock users |
+| `/admin/reports` | Admin | Booking, revenue and usage reports |
+| `/api/auth/[...all]` | Public API | Better Auth endpoints |
 
-All colors live centrally in [`app/globals.css`](app/globals.css) as CSS custom properties and Tailwind v4 `@theme inline` tokens — paired with `Cormorant Garamond` (display serif) and `Manrope` (UI sans).
+## Database Setup
 
-| Token | Hex | Role |
-| :--- | :--- | :--- |
-| `--gold` | `#d4a029` | Primary metallic gold base & borders |
-| `--gold-light` | `#f6dc8e` | Bright champagne gold highlight |
-| `--gold-bright` | `#fff6c9` | Specular foil glint |
-| `--gold-bronze` | `#b88418` | Mid-metallic gold depth for foil gradients |
-| `--gold-dark` | `#8a5f0c` | Burnished antique gold for text & outlines |
-| `--gold-wash` | `#fbf0cf` | Soft warm champagne section backdrop |
-| `--red-deep` | `#9e0c16` | Royal ruby accent (CTAs, borders, kickers, active tab underline) |
-| `--red` / `--rose-red` | `#d91624` / `#e11926` | Hover & rose-enamel wordmark foil |
-| `--ivory` | `#faf5eb` | Primary light background |
-| `--ink` | `#2a1713` | High-contrast body & heading text |
+The schema is in [`lib/db/schema.ts`](lib/db/schema.ts).
 
-<details>
-<summary><strong>✨ Signature CSS Utilities (Click to expand)</strong></summary>
+Main application tables:
 
-- `.gold-metallic-header` / `.gold-metallic` — Multi-stop brushed metallic gold gradients with specular bands.
-- `.gold-metallic-soft` — Luminous champagne-gold silk background for full-width sections (Celebrations, Dawat, Footer).
-- `.gold-surface` — Brushed metal gradient for buttons and active filter pills.
-- `.gold-shimmer` / `.gold-shine` — Subtle animated light-sweep across metallic surfaces (automatically disabled under `prefers-reduced-motion: reduce`).
-- `.gold-foil` / `.gold-foil-deep` / `.rose-foil` — Animated metallic clipped text effects.
-- `.sheen` — Hover specular glint crossing interactive buttons.
-- `.arch` / `.arch-sm` — Mughal dome rounded top framing for photography and reels.
+- `user`
+- `session`
+- `account`
+- `verification`
+- `booking_requests`
+- `food_items`
+- `decoration_themes`
+- `booking_food_selections`
+- `notifications`
+- `payments` — inactive and should not be modified as part of booking work
 
-</details>
+Push schema changes to Neon:
 
----
-
-## 🚀 Quick Start
-
-### ✅ Setup Checklist
-
-- [ ] **1. Install dependencies**
-- [ ] **2. Configure `.env.local`**
-- [ ] **3. Push database schema**
-- [ ] **4. Sign up & promote first admin**
-- [ ] **5. Run development server**
-
-### 1. Install Dependencies
-
-```bash
-npm install
-# or
-pnpm install
-```
-
-### 2. Configure Environment Variables
-
-Create a `.env.local` file in the project root. Use `sslmode=verify-full` on PostgreSQL URLs to avoid `pg-connection-string` SSL deprecation warnings.
-
-```env
-# Database (PostgreSQL / Neon)
-DATABASE_URL=postgresql://USER:PASSWORD@HOST/DB?sslmode=verify-full
-DIRECT_URL=postgresql://USER:PASSWORD@HOST/DB?sslmode=verify-full
-
-# Better Auth
-BETTER_AUTH_SECRET=your-long-random-secret
-BETTER_AUTH_URL=http://localhost:3000
-```
-
-<details>
-<summary><strong>📋 Optional / Future Integration Env Keys (Click to expand)</strong></summary>
-
-The workspace `.env` template may also define placeholder keys reserved for future integrations (payments, email notifications, and cloud media storage). They are **not required** to run the core app today:
-
-- **Email / SMTP**: `EMAIL_FROM`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `RESEND_API_KEY`
-- **Payments (inactive)**: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `JAZZCASH_MERCHANT_ID`, `JAZZCASH_PASSWORD`, `JAZZCASH_INTEGRITY_SALT`
-- **Media / Storage**: `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `AWS_ENDPOINT_URL_S3`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `AWS_BUCKET_NAME`
-- **Base URL / Legacy Auth**: `APP_BASE_URL`, `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `JWT_ACCESS_EXPIRY_MIN`, `JWT_REFRESH_EXPIRY_DAYS`
-
-> **Security note:** Never commit `.env` or `.env.local`. Both are excluded via `.gitignore`.
-
-</details>
-
-### 3. Push Database Schema
-
-```bash
+```powershell
 npm run db:push
 ```
 
-> Safe and additive — creates missing tables/indexes without wiping existing `user`, `session`, `account`, `verification`, or `booking_requests` records.
+Open Drizzle Studio:
 
-### 4. Promote Your First Admin Account
+```powershell
+npm run db:studio
+```
 
-1. Sign up normally through the site at `/sign-up`.
-2. Run this SQL once in your Neon SQL editor or via `psql`:
+## Environment Variables
+
+Create `.env.local` or configure matching variables in your hosting provider.
+
+```env
+# PostgreSQL / Neon
+DATABASE_URL="postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=verify-full&pgbouncer=true"
+DIRECT_URL="postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=verify-full"
+
+# Better Auth
+BETTER_AUTH_SECRET="generate-a-long-random-secret"
+BETTER_AUTH_URL="http://localhost:3000"
+APP_BASE_URL="http://localhost:3000"
+
+# Password reset email through Resend
+RESEND_API_KEY="re_your_resend_api_key"
+EMAIL_FROM="Rose Mehal Marquee <no-reply@your-domain.com>"
+```
+
+Optional fallback values:
+
+```env
+SMTP_HOST=""
+SMTP_PORT="587"
+SMTP_USER=""
+SMTP_PASS=""
+```
+
+If `RESEND_API_KEY` is not set, password-reset links are written to the server console for local development. Configure Resend before production password reset testing.
+
+Never commit real database credentials, auth secrets or API keys.
+
+## Installation
+
+```powershell
+npm install
+npm run db:push
+npm run dev
+```
+
+Open:
+
+- Website: `http://localhost:3000`
+- Sign in: `http://localhost:3000/sign-in`
+- Customer account: `http://localhost:3000/account`
+- Admin dashboard: `http://localhost:3000/admin`
+
+## Creating the First Admin
+
+Sign up normally, then run this once in the Neon SQL editor:
 
 ```sql
-UPDATE "user" SET role = 'admin' WHERE email = 'your@email.com';
+UPDATE "user"
+SET role = 'admin'
+WHERE email = 'admin@example.com';
 ```
 
-3. Visit `/admin` to manage bookings, food menu pricing, and decoration themes.
+The admin must sign out and sign in again if an existing session was created before the role update.
 
-### 5. Run the App
+## Scripts
 
-```bash
-npm run dev      # Start development server at http://localhost:3000
-npm run build    # Create production build
-npm run start    # Start production server
-npm run db:studio # Open Drizzle Studio to inspect database tables
+```powershell
+npm run dev        # Start Next.js development server
+npm run build      # Create a production build
+npm run start      # Start the production server
+npm run db:push    # Push the Drizzle schema
+npm run db:studio  # Open Drizzle Studio
 ```
 
----
+## Design System
 
-## 🗄️ Database Schema
+The central theme variables are in [`app/globals.css`](app/globals.css).
 
-Defined in [`lib/db/schema.ts`](lib/db/schema.ts) using Drizzle ORM (`postgresql`).
+Main colors:
 
-<details>
-<summary><strong>📊 View All Tables & Purposes (Click to expand)</strong></summary>
+- Gold: `#d4a029`
+- Bright gold: `#fff6c9`
+- Burnished gold: `#8a5f0c`
+- Royal red: `#9e0c16`
+- Ivory: `#faf5eb`
+- Ink: `#2a1713`
 
-| Table | Purpose | Notes |
-| :--- | :--- | :--- |
-| `user` | Better Auth users | Includes `role` (`'customer'` default or `'admin'`). |
-| `session` | Active login sessions | 7-day expiry, 1-day update age. |
-| `account` | Auth provider accounts | Password hash & provider metadata. |
-| `verification` | Auth verification tokens | Managed by Better Auth. |
-| `booking_requests` | Customer event requests | Partial unique index on `eventDate` where `status <> 'cancelled'`. Stores optional `decorationThemeId`, `estimatedTotal`, and `advancePercent`. |
-| `food_items` | Admin-managed menu dishes | `pricePerHead` is `null` until entered by admin (hidden publicly until set). |
-| `decoration_themes` | Admin-managed décor packages | Flat package `price`, description, availability toggle. |
-| `booking_food_selections` | Many-to-many join | Links selected `food_items` to a `booking_requests` row. |
-| `payments` | **Inactive / Gateway-ready** | Structured for `advance` / `balance` (`jazzcash`, `easypaisa`, `stripe`, or manual). |
-| `notifications` | User/admin alerts | Read state tracking linked to bookings. |
+Important reusable utilities:
 
-</details>
+- `gold-metallic-header`
+- `gold-metallic`
+- `gold-metallic-soft`
+- `gold-surface`
+- `gold-shimmer`
+- `gold-foil`
+- `gold-foil-deep`
+- `rose-foil`
 
----
+These utilities provide the metallic gold, red and ivory visual language used across the public and admin interfaces.
 
-## 🧭 Routes & Access Control
+## Booking Rules
 
-| Route | Access | Rendering | Description |
-| :--- | :--- | :--- | :--- |
-| `/` | Public | Static + live DB prices | Landing page with hero video, story, events, gallery, menu, guestbook, map, CTA, and footer. |
-| `/sign-in` | Public | Dynamic | Email/password sign-in (redirects if already signed in). |
-| `/sign-up` | Public | Dynamic | Create a new guest account. |
-| `/account` | Authenticated | Dynamic | Submit new date requests and track existing requests. |
-| `/admin` | Admin only | Dynamic (`force-dynamic`) | Overview stats & recent booking requests. |
-| `/admin/bookings` | Admin only | Dynamic (`force-dynamic`) | Update booking status, set estimated total (PKR) & advance %. |
-| `/admin/food` | Admin only | Dynamic (`force-dynamic`) | Add, edit price/availability, and delete menu items. |
-| `/admin/decorations` | Admin only | Dynamic (`force-dynamic`) | Add, edit price/availability, and delete décor themes. |
-| `/api/auth/[...all]` | Public API | Route Handler | Better Auth endpoints. |
+- Event dates are checked from tomorrow onward
+- Guest count must be between 50 and 1,500
+- Food prices are loaded from the database
+- Decoration prices are loaded from the database
+- Booking estimates are recalculated on the server
+- Client-sent totals are never trusted
+- Cancelling a pending or confirmed booking releases the date
+- The database prevents duplicate active bookings for the same date
 
----
+## Notifications
 
-## 📁 Project Structure
+Admin booking status changes and customer cancellations create entries in the `notifications` table.
 
-<details>
-<summary><strong>🗂️ Expand Full Folder Map</strong></summary>
+Logged-in users see unread notifications through the notification bell. Opening the bell marks notifications as read.
+
+## Reports
+
+The reports module supports date ranges and these report types:
+
+- Booking status report
+- Estimated revenue report
+- Food and decoration service usage report
+
+The reports use live database aggregates and show both a table and a simple chart.
+
+## Payments
+
+The `payments` table remains inactive. Do not add payment processing, payment status changes or gateway behavior in unrelated work.
+
+## Project Structure
 
 ```text
-uploaded-site/
-├── app/
-│   ├── globals.css                 # Theme variables, metallic gold utilities & animations
-│   ├── layout.tsx                  # Fonts, metadata, OG tags, themeColor & Analytics
-│   ├── page.tsx                    # Homepage assembling all showcase sections
-│   ├── sign-in/page.tsx            # Sign-in page
-│   ├── sign-up/page.tsx            # Registration page
-│   ├── account/                    # Guest lounge (page.tsx + Server Actions)
-│   ├── admin/                      # Role-gated dashboard (bookings, food, decorations)
-│   └── api/auth/[...all]/route.ts  # Better Auth catch-all handler
-├── components/
-│   ├── site-header.tsx             # Metallic gold navbar & mobile drawer
-│   ├── hero.tsx                    # Faded facade background video & hero copy
-│   ├── story.tsx                   # "The Mehal" introduction
-│   ├── events.tsx                  # Celebrations grid (shining gold silk band)
-│   ├── gallery.tsx                 # Motion reels, category filters & lightbox viewer
-│   ├── menu-section.tsx            # Tabbed Dawat menu with live DB prices
-│   ├── testimonials.tsx            # Guest Book showcase / WhatsApp review CTA
-│   ├── location.tsx                # Embedded Gujar Khan map & contact details
-│   ├── cta-band.tsx                # Metallic gold reservations call-to-action
-│   ├── site-footer.tsx             # Footer with links & contact info
-│   ├── ornaments.tsx               # Diamond, Ornament & BrandWordmark (light/dark/gold tones)
-│   ├── account/                    # Booking form & sign-out button
-│   ├── auth/                       # Auth shell & shared sign-in/sign-up form
-│   └── ui/                         # Base UI primitives (button, card, input, label, textarea)
-├── lib/
-│   ├── db/                         # Drizzle pool/client (index.ts) & schema (schema.ts)
-│   ├── auth.ts / auth-client.ts    # Better Auth server & client setup
-│   ├── admin.ts / session.ts       # Auth & role guards
-│   ├── booking.ts / redirect.ts    # Booking form state & safe redirect helpers
-│   ├── site.ts                     # Brand info, events, gallery, menu & contact constants
-│   ├── styles.ts                   # Shared button & input class presets
-│   └── utils.ts                    # Tailwind class merge helper
-├── public/
-│   ├── brand/                      # PNG logos & rose emblems (horizontal, stacked, 512px)
-│   ├── media/images/               # Stage, entrance, walima, mehndi, bridal & dawat images
-│   ├── media/video/                # rose-mehal-hero-new.mp4 + reels (+ legacy hero-ceiling.mp4)
-│   └── icon.svg                    # Metallic gold & ruby favicon crest
-├── drizzle.config.ts               # Drizzle Kit configuration
-├── next.config.mjs                 # Security headers & image config
-└── package.json                    # Scripts & dependencies
+app/
+  account/               Customer dashboard and booking actions
+  admin/                 Admin dashboard, booking, food, decor, users and reports
+  api/auth/[...all]/     Better Auth route handler
+  forgot-password/       Password reset request
+  reset-password/        Password reset form
+  sign-in/               Sign-in page
+  sign-up/               Customer registration
+  page.tsx               Public website
+components/
+  account/               Customer UI components
+  admin/                 Admin shell and collapsible sidebar
+  auth/                  Authentication UI
+  ui/                    Shared UI primitives
+lib/
+  auth.ts                Better Auth server configuration
+  auth-client.ts         Better Auth browser client
+  admin.ts               Admin role guard
+  session.ts             Server session helper
+  redirect.ts            Safe and role-aware redirects
+  db/schema.ts           Drizzle database schema
+public/                  Images, logos and venue media
 ```
 
-</details>
+## Troubleshooting
 
----
+### Better Auth Hook Error
 
-## ✅ Real Content vs. Pending Assets
+Better Auth 1.7 expects the top-level hook handler to be a middleware function.
 
-<details>
-<summary><strong>📌 Project Status Tracker (Click to expand)</strong></summary>
+The configuration in [`lib/auth.ts`](lib/auth.ts) uses:
 
-| Item | Status | Details |
-| :--- | :--- | :--- |
-| **Branding & Contact** | ✅ Live | `Rose Mehal Marquee`, `+92 331 5926965`, `rosemehalmarquee@gmail.com`, WhatsApp link, PNG marks in `public/brand/`. |
-| **Hero Video** | ✅ Live | Uses real exterior footage (`public/media/video/rose-mehal-hero-new.mp4`) with neutral `opacity-45` fade. |
-| **Interior Reels & Stage/Entrance** | ✅ Live | Built from real venue footage and photography. |
-| **Food & Décor Pricing** | ⚙️ Admin Input | No invented prices — enter real prices in `/admin/food` and `/admin/decorations`. |
-| **Testimonials** | ⚙️ Pending | Fake reviews were intentionally removed; section invites real WhatsApp reviews. Add verified entries to `testimonials` in `lib/site.ts`. |
-| **Payments** | ⏸️ Inactive | `payments` table is ready for `jazzcash`/`easypaisa`/`stripe`; currently collected manually (bank transfer / in person). |
-| **Gallery Close-ups** | 🟡 Partial | Some bridal, mehndi, and food close-ups still use original placeholder images until venue-specific photos are supplied. |
+```ts
+hooks: {
+  before: createAuthMiddleware(...)
+}
+```
 
-</details>
+Do not change it to an array of `{ matcher, handler }` entries unless the installed Better Auth API is upgraded and explicitly supports that shape.
 
----
+### Missing Database Column
 
-## 🛠️ Troubleshooting
+After pulling or deploying schema changes, run:
 
-<details>
-<summary><strong>⚠️ PostgreSQL SSL warning (`sslmode=require`)</strong></summary>
+```powershell
+npm run db:push
+```
 
-If you see:
-> `SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.`
+This is required for fields such as `user.blocked`.
 
-Change `sslmode=require` to `sslmode=verify-full` in `DATABASE_URL` and `DIRECT_URL` inside `.env`, `.env.local`, and your hosting provider's environment variables (e.g., Vercel), then restart `npm run dev`.
+### Password Reset Emails
 
-</details>
+For production password reset:
 
-<details>
-<summary><strong>⚠️ Better Auth base URL / secret warning in build logs</strong></summary>
+1. Set `RESEND_API_KEY`
+2. Set `EMAIL_FROM` to an address from a verified sender/domain
+3. Set `BETTER_AUTH_URL` or `APP_BASE_URL` to the production origin
 
-Set both `BETTER_AUTH_URL` (e.g., `http://localhost:3000` locally or your production domain) and a strong random `BETTER_AUTH_SECRET` in `.env.local` and your production environment.
+### Development Server
 
-</details>
+After changing authentication or layout code, restart the dev server:
 
-<details>
-<summary><strong>⚠️ Hero video or theme changes look cached</strong></summary>
+```powershell
+Ctrl+C
+npm run dev
+```
 
-Perform a hard refresh in the browser (`Ctrl + Shift + R` on Windows/Linux, `Cmd + Shift + R` on macOS). Also note that `.hero-video` is intentionally hidden if the user's OS has **Reduced Motion** enabled (`prefers-reduced-motion: reduce`).
+## Venue Contact
 
-</details>
+**Rose Mehal Marquee**  
+Gujar Khan, Punjab, Pakistan
 
----
-
-## 📞 Venue Contact
-
-<div align="center">
-
-**Rose Mehal Marquee** · Gujar Khan, Punjab, Pakistan
-
-[📱 +92 331 5926965](tel:+923315926965) ·
-[💬 Chat on WhatsApp](https://wa.me/923315926965) ·
-[✉️ rosemehalmarquee@gmail.com](mailto:rosemehalmarquee@gmail.com)
-
-*© 2026 Rose Mehal Marquee. All rights reserved.*
-
-</div>
+- Phone: `+92 331 5926965`
+- Email: `rosemehalmarquee@gmail.com`
+- WhatsApp: `https://wa.me/923315926965`
