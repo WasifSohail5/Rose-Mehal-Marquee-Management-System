@@ -13,11 +13,16 @@ import { cn } from '@/lib/utils'
 type AuthFormProps = {
   mode: 'sign-in' | 'sign-up'
   next?: string
+  explicitNext?: boolean
 }
 
 const labelClass = 'text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-ink'
 
-export function AuthForm({ mode, next = '/account' }: AuthFormProps) {
+export function AuthForm({
+  mode,
+  next = '/account',
+  explicitNext = false,
+}: AuthFormProps) {
   const router = useRouter()
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -68,7 +73,19 @@ export function AuthForm({ mode, next = '/account' }: AuthFormProps) {
         return
       }
 
-      router.replace(next)
+      if (isSignUp) {
+        router.replace(next)
+      } else {
+        const sessionResult = await authClient.getSession()
+        const role = (
+          sessionResult.data?.user as
+            | { role?: string }
+            | undefined
+        )?.role
+        const destination =
+          explicitNext ? next : role === 'admin' ? '/admin' : '/account'
+        router.replace(destination)
+      }
       router.refresh()
     } catch {
       setError('Something went wrong on our side. Please try again in a moment.')

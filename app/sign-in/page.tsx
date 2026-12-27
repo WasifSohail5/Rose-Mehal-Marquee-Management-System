@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 import { AuthShell } from '@/components/auth/auth-shell'
 import { AuthForm } from '@/components/auth/auth-form'
 import { getServerSession } from '@/lib/session'
-import { safeNextPath } from '@/lib/redirect'
+import { hasExplicitNextPath, rolePostAuthPath, safeNextPath } from '@/lib/redirect'
 
 export const metadata: Metadata = {
   title: 'Sign in',
@@ -17,8 +17,12 @@ export default async function SignInPage({
 }) {
   const params = await searchParams
   const next = safeNextPath(params.next)
+  const explicitNext = hasExplicitNextPath(params.next)
   const session = await getServerSession()
-  if (session?.user) redirect(next)
+  if (session?.user) {
+    const role = (session.user as { role?: string }).role
+    redirect(rolePostAuthPath(explicitNext, next, role))
+  }
 
   return (
     <AuthShell
@@ -26,7 +30,7 @@ export default async function SignInPage({
       imageAlt="Rose-draped stage with golden thrones and crystal chandeliers"
       quote="Every love story deserves a palace."
     >
-      <AuthForm mode="sign-in" next={next} />
+      <AuthForm mode="sign-in" next={next} explicitNext={explicitNext} />
     </AuthShell>
   )
 }
