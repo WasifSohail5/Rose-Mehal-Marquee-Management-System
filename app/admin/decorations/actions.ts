@@ -1,0 +1,49 @@
+'use server'
+
+import { revalidatePath } from 'next/cache'
+import { eq } from 'drizzle-orm'
+import { db } from '@/lib/db'
+import { decorationThemes } from '@/lib/db/schema'
+import { requireAdmin } from '@/lib/admin'
+
+export async function createDecorationTheme(formData: FormData) {
+  await requireAdmin()
+
+  const name = String(formData.get('name') ?? '').trim()
+  const description = String(formData.get('description') ?? '').trim()
+  const priceRaw = String(formData.get('price') ?? '').trim()
+  if (!name) return
+
+  await db.insert(decorationThemes).values({
+    name,
+    description: description || null,
+    price: priceRaw || null,
+  })
+
+  revalidatePath('/admin/decorations')
+}
+
+export async function updateDecorationTheme(formData: FormData) {
+  await requireAdmin()
+
+  const id = Number(formData.get('id'))
+  if (!id) return
+
+  const priceRaw = String(formData.get('price') ?? '').trim()
+  const isAvailable = formData.get('isAvailable') === 'on'
+
+  await db
+    .update(decorationThemes)
+    .set({ price: priceRaw || null, isAvailable, updatedAt: new Date() })
+    .where(eq(decorationThemes.id, id))
+
+  revalidatePath('/admin/decorations')
+}
+
+export async function deleteDecorationTheme(formData: FormData) {
+  await requireAdmin()
+  const id = Number(formData.get('id'))
+  if (!id) return
+  await db.delete(decorationThemes).where(eq(decorationThemes.id, id))
+  revalidatePath('/admin/decorations')
+}

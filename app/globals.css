@@ -1,0 +1,392 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-rose-red: var(--rose-red);
+  --color-red: var(--red);
+  --color-red-deep: var(--red-deep);
+  --color-red-soft: var(--red-soft);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-bronze: var(--gold-bronze);
+  --color-gold-wash: var(--gold-wash);
+  --color-ivory: var(--ivory);
+  --color-ivory-dark: var(--ivory-dark);
+  --color-ink: var(--ink);
+  --color-taupe: var(--taupe);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, 'Times New Roman', serif;
+}
+
+:root {
+  color-scheme: light;
+  --background: #faf5eb;
+  --foreground: #2a1713;
+  --card: #fffdf8;
+  --card-foreground: #2a1713;
+  --popover: #fffdf8;
+  --popover-foreground: #2a1713;
+  --primary: #d4a029;
+  --primary-foreground: #2a1713;
+  --secondary: #fbf0cf;
+  --secondary-foreground: #8a5f0c;
+  --muted: #f1e7d6;
+  --muted-foreground: #6f5d54;
+  --accent: #9e0c16;
+  --accent-foreground: #faf5eb;
+  --destructive: #c0141f;
+  --border: #d9be83;
+  --input: #d6b97b;
+  --ring: #d4a029;
+  --chart-1: #d4a029;
+  --chart-2: #9e0c16;
+  --chart-3: #f6dc8e;
+  --chart-4: #8a5f0c;
+  --chart-5: #2a1713;
+  --radius: 0.25rem;
+  --sidebar: #d4a029;
+  --sidebar-foreground: #2a1713;
+  --sidebar-primary: #9e0c16;
+  --sidebar-primary-foreground: #faf5eb;
+  --sidebar-accent: #f6dc8e;
+  --sidebar-accent-foreground: #2a1713;
+  --sidebar-border: #8a5f0c;
+  --sidebar-ring: #9e0c16;
+
+  --rose-red: #e11926;
+  --red: #d91624;
+  --red-deep: #9e0c16;
+  --red-soft: #f5303f;
+  --gold: #d4a029;
+  --gold-light: #f6dc8e;
+  --gold-dark: #8a5f0c;
+  --gold-bright: #fff6c9;
+  --gold-deep: #5e3f07;
+  --gold-bronze: #b88418;
+  --gold-wash: #fbf0cf;
+  --ivory: #faf5eb;
+  --ivory-dark: #f1e7d6;
+  --ink: #2a1713;
+  --taupe: #6f5d54;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  ::selection {
+    background: var(--gold);
+    color: var(--gold-deep);
+  }
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Mughal dome: a broad elliptical crown on top, squared at the base. */
+@utility arch {
+  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+}
+
+@utility arch-sm {
+  border-radius: 50% 50% 0 0 / 18% 18% 0 0;
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+/* Metallic gold foil: repeating specular bands so a sliding sheen never leaves a glyph flat. */
+@utility gold-foil {
+  background-image: repeating-linear-gradient(
+    104deg,
+    #9a6f16 0%,
+    var(--gold) 2.6%,
+    var(--gold-light) 5.2%,
+    var(--gold-bright) 7%,
+    var(--gold-light) 8.8%,
+    #d0a136 11%,
+    #9a6f16 13.2%
+  );
+  background-size: 200% 100%;
+  background-position: 30% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Same foil tuned for ivory backgrounds, where a white highlight would vanish. */
+@utility gold-foil-deep {
+  background-image: linear-gradient(
+    104deg,
+    #6f4f0d 0%,
+    #9c7218 20%,
+    var(--gold) 36%,
+    #dcb055 46%,
+    var(--gold) 58%,
+    #9c7218 74%,
+    #6f4f0d 86%,
+    var(--gold) 100%
+  );
+  background-size: 100% 100%;
+  background-position: 50% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Polished rose enamel for the "Rose" half of the wordmark. */
+@utility rose-foil {
+  background-image: repeating-linear-gradient(
+    104deg,
+    #b0101d 0%,
+    var(--rose-red) 2.8%,
+    #ff4d5a 5.6%,
+    #ff8f9a 7.4%,
+    #ff4d5a 9.2%,
+    var(--rose-red) 11.6%,
+    #b0101d 14%
+  );
+  background-size: 200% 100%;
+  background-position: 35% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Solid gold for buttons and badges: lit from above like brushed metal. */
+@utility gold-surface {
+  background-image: linear-gradient(
+    180deg,
+    var(--gold-bright) 0%,
+    var(--gold-light) 26%,
+    var(--gold) 68%,
+    var(--gold-bronze) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 251 232 / 0.85),
+    inset 0 -1px 0 rgb(94 63 7 / 0.4),
+    0 10px 26px -12px rgb(184 132 24 / 0.55);
+}
+
+/* Rich gleaming metallic gold surface for hero bars, CTA banners, and showcase cards. */
+@utility gold-metallic {
+  background-image: linear-gradient(
+    115deg,
+    var(--gold-bronze) 0%,
+    var(--gold) 18%,
+    var(--gold-light) 36%,
+    var(--gold-bright) 48%,
+    var(--gold-light) 58%,
+    var(--gold) 78%,
+    var(--gold-bronze) 100%
+  );
+  background-size: 220% 100%;
+  background-position: 35% 50%;
+  box-shadow:
+    inset 0 1px 0 rgb(255 250 225 / 0.75),
+    inset 0 -1px 0 rgb(110 72 8 / 0.35);
+}
+
+/* Luminous champagne-gold silk surface for full-width content sections (bright, never muddy brown). */
+@utility gold-metallic-soft {
+  background-image: linear-gradient(
+    135deg,
+    var(--gold-light) 0%,
+    var(--gold-bright) 28%,
+    var(--gold-light) 52%,
+    #e5bc55 78%,
+    var(--gold) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 252 238 / 0.85),
+    inset 0 -1px 0 rgb(138 95 12 / 0.25);
+}
+
+/* Gleaming metallic gold navbar surface with an embossed specular sheen. */
+@utility gold-metallic-header {
+  background-image: linear-gradient(
+    105deg,
+    var(--gold-bronze) 0%,
+    var(--gold) 22%,
+    var(--gold-light) 42%,
+    var(--gold-bright) 50%,
+    var(--gold-light) 58%,
+    var(--gold) 78%,
+    var(--gold-bronze) 100%
+  );
+  background-size: 220% 100%;
+  background-position: 30% 50%;
+  box-shadow:
+    inset 0 1px 0 rgb(255 252 235 / 0.85),
+    inset 0 -1px 0 rgb(94 63 7 / 0.35);
+}
+
+@utility gold-glow {
+  box-shadow:
+    0 20px 45px -18px rgb(212 160 41 / 0.55),
+    0 0 0 1px rgb(255 246 201 / 0.45);
+}
+
+/* A specular glint that crosses gold surfaces on hover. */
+@utility sheen {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      112deg,
+      transparent 32%,
+      rgb(255 251 232 / 0.62) 50%,
+      transparent 68%
+    );
+    transform: translateX(-130%);
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  &:hover::after,
+  &:focus-visible::after {
+    transform: translateX(130%);
+  }
+}
+
+.hero-video,
+.motion-media {
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes line-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes gold-sweep {
+  0%,
+  100% {
+    background-position: 18% 50%;
+  }
+  50% {
+    background-position: 82% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gold-shine,
+  .rose-shine {
+    animation: gold-sweep 9s ease-in-out infinite;
+  }
+  .gold-shimmer {
+    animation: gold-sweep 11s ease-in-out infinite;
+  }
+  .hero-rise {
+    animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .hero-line {
+    transform-origin: center;
+    animation: line-grow 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .hero-zoom {
+    animation: slow-zoom 18s ease-out both;
+  }
+}
