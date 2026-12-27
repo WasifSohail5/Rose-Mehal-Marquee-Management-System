@@ -5,6 +5,8 @@ import { usePathname } from 'next/navigation'
 import {
   BarChart3,
   CalendarDays,
+  ChevronLeft,
+  ChevronRight,
   LayoutDashboard,
   Menu,
   Palette,
@@ -27,12 +29,18 @@ const adminNav = [
   { label: 'Reports', href: '/admin/reports', icon: BarChart3 },
 ]
 
-export function AdminSidebar() {
+export function AdminSidebar({
+  collapsed,
+  onToggle,
+}: {
+  collapsed: boolean
+  onToggle: () => void
+}) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
 
-  const nav = (
-    <nav aria-label="Admin sections" className="mt-8 flex flex-1 flex-col gap-1.5">
+  const nav = (compact: boolean) => (
+    <nav aria-label="Admin sections" className="mt-6 flex flex-1 flex-col gap-1">
       {adminNav.map((item) => {
         const active =
           item.href === '/admin'
@@ -45,7 +53,8 @@ export function AdminSidebar() {
             href={item.href}
             onClick={() => setOpen(false)}
             className={cn(
-              'group flex h-12 items-center gap-3 border px-3.5 text-sm font-semibold transition-colors',
+              'group flex h-10 items-center gap-3 border text-[0.78rem] font-semibold transition-colors',
+              compact ? 'justify-center px-0' : 'px-3',
               active
                 ? 'border-red-deep/75 bg-red-deep text-white shadow-sm'
                 : 'border-transparent text-ink hover:border-red-deep/30 hover:bg-white/45',
@@ -57,7 +66,7 @@ export function AdminSidebar() {
                 active ? 'text-gold-light' : 'text-red-deep',
               )}
             />
-            <span>{item.label}</span>
+            {!compact && <span>{item.label}</span>}
           </Link>
         )
       })}
@@ -66,25 +75,56 @@ export function AdminSidebar() {
 
   return (
     <>
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r-2 border-gold-dark/50 bg-gold px-5 py-6 lg:flex">
-        <div className="border-b border-gold-dark/35 pb-5">
-          <BrandWordmark tone="gold" />
-          <div className="mt-5 flex items-center gap-2 border-l-2 border-red-deep pl-3">
+      <aside
+        className={cn(
+          'fixed inset-y-0 left-0 z-40 hidden flex-col border-r-2 border-gold-dark/50 bg-gold py-5 transition-[width,padding] duration-300 lg:flex',
+          collapsed ? 'w-20 px-3' : 'w-64 px-4',
+        )}
+      >
+        <div className="border-b border-gold-dark/35 pb-4">
+          {collapsed ? (
+            <div className="flex h-10 items-center justify-center font-serif text-xl font-semibold text-red-deep">
+              RM
+            </div>
+          ) : (
+            <BrandWordmark tone="gold" />
+          )}
+          {!collapsed && (
+          <div className="mt-4 flex items-center gap-2 border-l-2 border-red-deep pl-3">
             <Settings className="size-3.5 text-red-deep" />
-            <p className="text-[0.62rem] font-bold uppercase tracking-[0.24em] text-red-deep">
+            <p className="text-[0.58rem] font-bold uppercase tracking-[0.18em] text-red-deep">
               Administration
             </p>
           </div>
+          )}
         </div>
-        {nav}
+        {nav(collapsed)}
         <div className="border-t border-gold-dark/35 pt-4">
-          <Link
-            href="/"
-            className="mb-3 block px-3 text-xs font-semibold uppercase tracking-[0.16em] text-ink hover:text-red-deep"
+          {!collapsed && (
+            <Link
+              href="/"
+              className="mb-3 block px-3 text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-ink hover:text-red-deep"
+            >
+              View website
+            </Link>
+          )}
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-label={collapsed ? 'Open sidebar' : 'Close sidebar'}
+            title={collapsed ? 'Open sidebar' : 'Close sidebar'}
+            className="mb-3 flex h-9 w-full items-center justify-center border border-red-deep/35 text-red-deep transition-colors hover:bg-red-deep hover:text-white"
           >
-            View website
-          </Link>
-          <SignOutButton />
+            {collapsed ? <ChevronRight className="size-4" /> : (
+              <>
+                <ChevronLeft className="size-4" />
+                {!collapsed && <span className="ml-2 text-[0.62rem] font-bold uppercase tracking-[0.12em]">Collapse</span>}
+              </>
+            )}
+          </button>
+          <div className={cn(collapsed && '[&>button]:justify-center [&>button]:px-0 [&>button]:text-[0]')}>
+            <SignOutButton />
+          </div>
         </div>
       </aside>
 
@@ -120,7 +160,7 @@ export function AdminSidebar() {
                 <X className="size-5" />
               </button>
             </div>
-            {nav}
+            {nav(false)}
             <div className="border-t border-gold-dark/35 pt-4">
               <SignOutButton />
             </div>
